@@ -1,29 +1,272 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>إنكليزي المدرسة: شرح وامتحانات من الرابع الابتدائي إلى الثاني المتوسط</title>
-<meta name="description" content="ادرس كتاب الإنكليزي المدرسي مجاناً: كلمات بالصورة والصوت، شرح القواعد، قصص الكتاب، وامتحانات تدريب لنصف السنة تتصحح فوراً. للصفوف الرابع والخامس والسادس الابتدائي والأول والثاني المتوسط.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنكليزي المدرسة</title>
+<meta name="description" content="ادرس الإنكليزي المدرسي مجاناً: صفحة من كتابك، وأسئلة الامتحان، وقصص. سؤال واحد في كل شاشة.">
+<meta name="theme-color" content="#35155d">
 <link rel="canonical" href="https://skills-institute.vercel.app/school/">
-<meta name="theme-color" content="#1c0838">
-<meta property="og:title" content="إنكليزي المدرسة">
-<meta property="og:description" content="كتابك المدرسي، مشروحاً، مع امتحانات تدريب لنصف السنة. مجاناً وبدون تسجيل.">
-<meta property="og:image" content="https://skills-institute.vercel.app/school/share.png">
-<meta property="og:url" content="https://skills-institute.vercel.app/school/">
-<meta property="og:type" content="website">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preload" href="f/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="إنكليزي المدرسة"><meta property="og:url" content="https://skills-institute.vercel.app/school/"><meta property="og:image" content="https://skills-institute.vercel.app/school/share.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="f/baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400 800;font-display:swap;src:url(f/baloo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400 800;font-display:swap;src:url(f/baloo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(f/andika-400-latin.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(f/andika-700-latin.woff2) format("woff2")}
+:root{--grape:#35155d;--deep:#240c42;--gold:#f6bb34;--gold2:#c98a0c;--ink:#2b1846;--soft:#6a5b80;--line:#dcd4e6;--ok:#17743c;--okbg:#dcf5e4;--no:#b3301f;--nobg:#fde6e1;--teal:#0d6d73;--red:#b8261f;
+--ar:"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;--en:Andika,Verdana,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+::selection{background:var(--gold);color:var(--ink)}
+body{background:var(--deep);color:var(--ink);font:500 18px/1.6 var(--ar);min-height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #1f6fd6;outline-offset:3px}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate;line-height:1.45}
+#phone{background:#fff;height:100dvh;overflow-y:auto!important;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#note{display:none}
+/* top of a lesson: leave, and how far */
+.top{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem .25rem}
+.x{width:44px;height:44px;margin-inline-start:-.5rem;display:grid;place-items:center;color:var(--soft)}
+.x svg{width:24px;height:24px}
+.bar{flex:1;height:14px;border-radius:7px;background:#ece6f2;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--gold);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.stage{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:.75rem 1.25rem 1.25rem}
+.tag{align-self:flex-start;font-weight:700;font-size:.95rem;color:var(--grape);background:#efe6fa;border-radius:8px;padding:.1rem .7rem;margin-bottom:.35rem}
+.tag.w{color:#fff;background:var(--red)}.tag.m{color:#7a4a00;background:#fff0cc}
+h1,h2{line-height:1.35;font-weight:800;text-wrap:balance}
+h2{font-size:1.6rem;margin-bottom:1rem}
+/* the one button */
+.go{display:block;width:100%;min-height:60px;border-radius:16px;font-weight:800;font-size:1.3rem;background:var(--gold);border-bottom:5px solid var(--gold2);color:var(--ink);transition:transform .08s,border-width .08s}
+.go:active{transform:translateY(3px);border-bottom-width:2px}
+.go:disabled{background:#ebe6f0;border-color:#d5cde0;color:#7b6f8c;cursor:default}
+.foot{flex:none;padding:1rem 1.25rem max(1.25rem,env(safe-area-inset-bottom));margin-top:auto}
+.foot.ok{background:var(--okbg);color:var(--ok)}.foot.no{background:var(--nobg);color:var(--no)}
+.foot p{font-weight:800;font-size:1.3rem;line-height:1.4}.foot small{display:block;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:.8rem}
+.foot.ok .go{background:var(--ok);border-color:#0d5429;color:#fff}.foot.no .go{background:var(--no);border-color:#7d1d10;color:#fff}
+/* choices */
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pic,.opt,.tile{background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px}
+.pic{padding:.5rem;display:grid;gap:.3rem;justify-items:center}
+.pic:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .4rem)}
+.pic img{width:100%;height:min(37vw,155px,calc((100dvh - 572px)/2));border-radius:10px;display:block;object-fit:cover;background:#f3eef8}
+.pic .nm{font-weight:700;font-size:1.15rem;visibility:hidden}.done .pic .nm{visibility:visible}
+.new{display:flex;align-items:center;gap:.8rem;direction:ltr;margin:-.25rem 0 1rem;font-size:1.9rem;color:var(--grape)}
+.opts{display:grid;gap:.75rem}
+.opt{min-height:62px;padding:.6rem 1rem;font-size:1.3rem;font-weight:700;text-align:center}
+.on{border-color:var(--grape);background:#f1e8fc}
+.right{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)}
+.wrong{border-color:var(--no)!important;background:var(--nobg)!important;color:var(--no)}
+.done .pic:not(.right):not(.wrong),.done .opt:not(.right):not(.wrong){opacity:.45}
+.ear{align-self:center;width:112px;height:112px;border-radius:50%;background:var(--grape);color:#fff;display:grid;place-items:center;border-bottom:6px solid var(--deep);margin:.25rem 0 1.25rem;flex:none}
+.ear svg{width:52px;height:52px}
+.ear.s{width:56px;height:56px;border-bottom-width:4px;margin:0;align-self:center;flex:none}.ear.s svg{width:28px;height:28px}
+.slots{direction:ltr;display:flex;flex-wrap:wrap;gap:.45rem;min-height:68px;padding:.4rem 0 .6rem;border-bottom:3px solid var(--line);margin-bottom:1.4rem}
+.bank{direction:ltr;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.tile{padding:.45rem 1rem;min-height:54px;min-width:52px;font-size:1.3rem;font-weight:700}
+.tile[disabled]{visibility:hidden}
+.big{font-size:2.1rem;font-weight:700;text-align:center;margin:.75rem 0 1.5rem}
+.big b{color:var(--grape);border-bottom:4px solid var(--gold)}
+.sent{font-size:1.45rem;font-weight:700;margin-bottom:1.25rem;text-align:left}
+table{width:100%;border-collapse:collapse;direction:ltr;margin:.25rem 0 1.25rem}
+td{font:700 1.5rem var(--en);padding:.65rem .5rem;border-bottom:2px solid var(--line)}
+td:first-child{width:4.2rem;color:var(--no);text-align:right;padding-inline-end:.9rem}
+tr:last-child td{border:0}
+.say{font-size:1.15rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.wa{width:100%;display:grid;place-items:center;text-decoration:none;color:var(--ok);border-color:#9fd3b1!important;margin-bottom:.75rem}
+.plain{min-height:60px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;font-weight:800;font-size:1.15rem}
+/* front, doors, pages */
+.front{flex:1;background:var(--grape);color:#fff;display:flex;flex-direction:column;padding:1.5rem 1.25rem 1.75rem}
+.front header{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:1.15rem}
+.front header span{font-weight:500;font-size:1rem;color:#d9c8f0}
+.book{width:min(78%,300px);margin:auto;display:block}
+.front h1{font-size:2.1rem;text-align:center;margin:.5rem 0 1rem}
+.grades{direction:rtl;display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
+.grades button{background:#fff;color:var(--grape);border-bottom:6px solid var(--gold);border-radius:14px;font:700 2.1rem/1 var(--en);padding:1rem 0 .85rem}
+.front footer a{color:#fff;display:inline-block;padding:.6rem 1rem}
+.front footer{text-align:center;margin-top:1.1rem;color:#e6d9f6}
+.doors{flex:1;display:grid;grid-template-rows:auto 1fr 1fr 1fr;gap:.85rem;padding:1.25rem}
+.doors h1{font-size:1.9rem}
+.door{border-radius:22px;color:#fff;text-align:start;display:grid;grid-template-columns:1fr 40%;align-items:center;overflow:hidden;padding-inline-start:1.25rem;min-height:140px}
+.door b{display:block;font-weight:800;font-size:1.65rem;line-height:1.25}.door span{font-size:1.05rem}
+.door svg{width:100%;height:100%;max-height:190px}
+.d1{background:var(--grape)}.d2{background:var(--red)}.d3{background:var(--teal)}
+.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.pg{aspect-ratio:3/4;border:2px solid var(--line);border-bottom-width:5px;border-radius:6px 18px 6px 6px;font:700 1.6rem var(--en);color:var(--grape);display:grid;place-items:center;background:#fff}
+.pg.st{background:var(--gold);border-color:var(--gold2)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}.books button{min-height:50px;border:2px solid var(--line);border-radius:14px;font-weight:700}.books .on{background:var(--grape);border-color:var(--grape);color:#fff}
+.unit{font-weight:700;color:var(--soft);margin-bottom:.6rem}
+/* praise, stamp, story */
+.mid{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:.5rem;padding:1.25rem}
+.mid h1{font-size:2.2rem}.mid p{font-size:1.2rem;color:var(--soft)}
+.stamp{width:min(70vw,270px);animation:thunk .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes thunk{from{transform:scale(2.1) rotate(9deg);opacity:0;filter:blur(6px)}55%{opacity:1;filter:none}to{transform:rotate(-7deg)}}
+.card{background:#e3f6d9;color:#1d3312;border-radius:4px 16px 16px 16px;padding:.8rem 1rem;text-align:start;font-size:1.1rem;margin-top:.75rem;max-width:22rem}
+.story{min-height:0;display:grid;gap:.9rem;align-content:start;overflow-y:auto;flex:1;padding:.5rem 1.25rem 1rem}
+.ln{direction:ltr;display:grid;grid-template-columns:52px 1fr;gap:.7rem;align-items:start;font:400 1.22rem/1.5 var(--en);text-align:left;animation:in .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{transform:translateY(14px)}}
+.ln .ear{width:52px;height:52px;margin:0}.ln .ear.y{background:var(--teal);border-color:#07474b}.ln .ear.g{background:#7a4a00;border-color:#4d2f00}
+.ln b{display:block;font-size:1rem;color:var(--grape)}.ln small{display:block;font-size:1rem;color:var(--teal)}.ln small span{font-family:var(--ar);unicode-bidi:isolate}
+.ln.t p{border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:.5rem .85rem}
+.ln:not(:last-child){color:var(--soft)}
+#toast{position:absolute;inset-inline:1.25rem;bottom:1.5rem;background:var(--ink);color:#fff;border-radius:14px;padding:.8rem 1rem;text-align:center;z-index:5}
+@media(min-width:900px){
+body{display:grid;grid-template-columns:minmax(0,430px);justify-content:center;align-items:center;gap:4rem;padding:1.5rem;color-scheme:dark}
+#phone{height:min(860px,calc(100dvh - 3rem));border-radius:34px}
+@media(min-height:760px){.pic img{height:128px}}
+.notes{grid-template-columns:minmax(0,430px) minmax(0,460px)}
+.notes #note{display:block;direction:ltr;text-align:left;color:#fff;font:400 17px/1.6 var(--en)}
+#note h2{font:700 2rem/1.15 var(--en);margin-bottom:1rem}#note p{margin-bottom:1rem;max-width:44ch}#note .f{color:#d9c8f0;font-size:15px}
+#note button{color:var(--ink);background:var(--gold);border-radius:10px;padding:.6rem 1rem;font-weight:700;margin-top:.5rem}
+}
+@media(max-width:380px){.slots,.bank{gap:.4rem}.tile{min-width:46px;padding:.45rem .8rem}}
+@media(max-height:760px){.pics{grid-template-columns:repeat(3,1fr);gap:.5rem}.pic{padding:.35rem}.pic:last-child:nth-child(odd){grid-column:auto;width:auto}.pic img{height:min(29vw,130px)}.pic .nm{font-size:1rem}}
+@media(max-height:640px){.stamp{width:150px}.mid{padding:.5rem 1rem;gap:.25rem}.mid h1{font-size:1.7rem}.mid p{font-size:1.05rem}.card{margin-top:.25rem;font-size:1rem;padding:.6rem .8rem}.pg{aspect-ratio:1;font-size:1.4rem}.pages{gap:.5rem}.books{margin-bottom:.5rem}h2{font-size:1.35rem;margin-bottom:.6rem}.new{margin-bottom:.6rem}.stage{padding-top:.25rem}.foot{padding-top:.6rem}.ear:not(.s){width:88px;height:88px}.big{margin:.4rem 0 1rem}.opt{min-height:54px}.front h1{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stamp{transform:rotate(-7deg)}}
+</style>
 </head>
 <body>
-<header class="top"><div><h1>إنكليزي المدرسة<small>مركز سكيلز، كربلاء</small></h1></div></header>
-<main>
-<h2>إنكليزي المدرسة للصفوف من الرابع الابتدائي إلى الثاني المتوسط</h2>
-<p>كتابك المدرسي English for Iraq مشروحاً في دروس قصيرة: كلمات بالصورة والصوت، قواعد، قصص الكتاب، وامتحانات تدريب لنصف السنة تتصحح فوراً. مجاناً وبدون تسجيل.</p>
-<noscript><p>هذه الصفحة تحتاج إلى JavaScript.</p></noscript>
-</main>
-<script src="app.js"></script>
+<main id="phone"></main>
+<aside id="note" lang="en" aria-live="polite"></aside>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],P=$('#phone'),N=$('#note');
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let snd,cur=0;const enter=(d,pop)=>{snd&&snd.pause();if(!pop)try{d>cur?history.pushState({d},''):history.replaceState({d},'')}catch(e){}cur=d};
+const back=()=>{history.state&&history.state.d===2?history.back():doors()};addEventListener('popstate',e=>{const d=e.state?e.state.d:0;d?doors(1):front(1)});
+const play=f=>{try{snd&&snd.pause();snd=new Audio('a/'+f+'.mp3');snd.play().catch(()=>{})}catch(e){}};
+const E=t=>`<span class="en">${t}</span>`;
+const ico={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+ear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.5 9a4.5 4.5 0 010 6M19 6.500a8.500 8.500 0 010 11"/></svg>'};
+document.body.classList.toggle('notes',/[?&]notes/.test(location.search));
+const note=(h,p,f)=>{if(!document.body.classList.contains('notes'))return;N.innerHTML=`<h2>${h}</h2><p>${p}</p>${f?`<p class="f">${f}</p>`:''}<button type="button" id="re">Start again</button>`;$('#re').onclick=()=>front()};
+const toast=t=>{$('#toast')?.remove();P.insertAdjacentHTML('beforeend',`<div id="toast" role="status">${t}</div>`);setTimeout(()=>$('#toast')?.remove(),1900)};
+
+/* 1. the grade */
+function front(pop){enter(0,pop===1);
+ P.innerHTML=`<div class="front"><header>إنكليزي المدرسة <span>مركز سكيلز، كربلاء</span></header>
+ <svg class="book" viewBox="0 0 300 210" aria-hidden="true"><path d="M150 46C118 24 66 20 18 32v140c48-12 100-8 132 14z" fill="#fff"/><path d="M150 46c32-22 84-26 132-14v140c-48-12-100-8-132 14z" fill="#f3ebfb"/><path d="M18 172c48-12 100-8 132 14 32-22 84-26 132-14v12c-48-12-100-8-132 14-32-22-84-26-132-14z" fill="#f6bb34"/><path d="M40 60c30-5 60-3 88 8M40 84c30-5 60-3 88 8M40 108c30-5 60-3 88 8" stroke="#cdbce2" stroke-width="7" stroke-linecap="round" fill="none"/><text x="216" y="124" font-family="Andika,Verdana" font-weight="700" font-size="74" text-anchor="middle" fill="#35155d">?</text></svg>
+ <h1>في أي صف أنت؟</h1><div class="grades">${[4,5,6,7,8].map(g=>`<button type="button" data-g="${g}" aria-label="الصف ${g}">${g}</button>`).join('')}</div><footer>مجاناً، ومن دون تسجيل<br><a href="v1.html">النسخة الأولى من الصفحة</a></footer></div>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>b.dataset.g==='6'?doors():soon(b.dataset.g));
+ note('One question on the screen','The child taps a number. Nothing else to read, nothing to choose.','Follows Duolingo: one decision on each screen. This sample is Grade 6 only.');
+}
+const GN={4:'الرابع الابتدائي',5:'الخامس الابتدائي',7:'الأول المتوسط',8:'الثاني المتوسط'};
+function soon(g,pop){enter(1,pop===1);
+ P.innerHTML=`<div class="mid"><h1>الصف ${GN[g]}</h1><p>لم نكمله بعد. نبدأ بالصف السادس، ثم بقية الصفوف.</p></div><div class="foot"><button type="button" class="go" id="go" style="margin-bottom:.75rem">جرّب عيّنة الصف السادس</button><a class="plain wa" style="margin:0;color:var(--grape);border-color:var(--line)!important" href="v1.html?g=${g}">افتح النسخة الأولى لصفك</a></div>`;$('#go').onclick=()=>doors();
+}
+/* 2. three doors */
+const art={
+page:'<svg viewBox="0 0 160 170" aria-hidden="true"><path d="M34 34l84-10 8 116-84 10z" fill="#f6bb34"/><path d="M28 26h84l14 14v106H28z" fill="#fff"/><path d="M112 26v14h14z" fill="#cdbce2"/><text x="77" y="116" font-family="Andika,Verdana" font-weight="700" font-size="76" text-anchor="middle" fill="#35155d">8</text></svg>',
+exam:'<svg viewBox="0 0 160 170" aria-hidden="true"><path d="M26 24h98v124H26z" fill="#fff" transform="rotate(-6 75 86)"/><g transform="rotate(-6 75 86)" stroke="#d9d2e0" stroke-width="6" stroke-linecap="round"><path d="M42 48h50M42 70h66M42 92h58M42 114h66"/></g><path d="M58 92l22 26 50-72" fill="none" stroke="#b8261f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+story:'<svg viewBox="0 0 160 170" aria-hidden="true"><path d="M32 140c0-34 14-54 48-54s48 20 48 54z" fill="#10262b"/><circle cx="80" cy="116" r="22" fill="#f6bb34"/><circle cx="80" cy="116" r="8" fill="#10262b"/><g fill="#10262b"><circle cx="80" cy="100" r="2.500"/><circle cx="94" cy="108" r="2.500"/><circle cx="94" cy="124" r="2.500"/><circle cx="80" cy="132" r="2.500"/><circle cx="66" cy="124" r="2.500"/><circle cx="66" cy="108" r="2.500"/></g><path d="M22 74c-2-30 26-42 58-42s60 12 58 42c-1 8-32 8-33 0 0-9-8-12-25-12s-25 3-25 12c-1 8-32 8-33 0z" fill="#fff"/><path d="M68 78h24v12H68z" fill="#10262b"/></svg>'};
+function doors(pop){enter(1,pop===1);
+ P.innerHTML=`<div class="doors"><h1>ماذا تريد اليوم؟</h1>
+ <button type="button" class="door d1"><div><b>صفحة من كتابي</b><span>أتعلّم درس اليوم</span></div>${art.page}</button>
+ <button type="button" class="door d2"><div><b>أسئلة الامتحان</b><span>من سنوات سابقة</span></div>${art.exam}</button>
+ <button type="button" class="door d3"><div><b>قصة</b><span>أقرأ وأسمع</span></div>${art.story}</button></div>`;
+ $('.d1').onclick=pages;$('.d2').onclick=()=>run(EXAM,'exam');$('.d3').onclick=story;
+ note('Three doors, always the same three','My page, my exam, a story. The child never has to understand a menu.','The page number comes from the Iraqi book apps (500,000+ downloads for each grade). The exam door comes from استاذ TV (2.24 million subscribers) and the best handbooks.');
+}
+/* 3. the page */
+function pages(){enter(2);
+ P.innerHTML=`<div class="top"><button type="button" class="x" aria-label="رجوع">${ico.x}</button></div><div class="stage"><h2>إلى أي صفحة وصلتم؟</h2><div class="books"><button type="button" class="on">كتاب التلميذ</button><button type="button" id="ab">كتاب النشاط</button></div><p class="unit">يونت 1</p><div class="pages">${Array.from({length:16},(_,i)=>i+6).map(n=>`<button type="button" class="pg${n===8&&did?' st':''}">${n}</button>`).join('')}</div></div>`;
+ $('.x').onclick=back;$('#ab').onclick=()=>toast('في هذه العيّنة: كتاب التلميذ');$$('.pg').forEach(b=>b.onclick=()=>b.textContent==='8'?run(PAGE,'page'):toast('في هذه العيّنة: صفحة 8'));
+ note('The page number is the way in','A child knows one thing: "we are on page 8". That is enough. The next screen is already the first question.','Third tap = first question. The old page needed nine.');
+}
+let did=false;
+const J={engineer:'مهندس',farmer:'فلّاح',waiter:'نادل (عامل مطعم)',nurse:'ممرّضة',driver:'سائق باص'},AL={engineer:'المهندس',farmer:'الفلّاح',waiter:'النادل (عامل المطعم)',nurse:'الممرّضة',driver:'سائق الباص'},nm=w=>w==='driver'?'bus driver':w;
+const pic=(w,o,x={})=>({t:'pic',w,o:[w,...o],q:x.hear?'':`أين ${AL[w]}؟ اضغط على صورته`,tag:'كلمة جديدة',why:`${E(nm(w))} = ${J[w]}`,...x});
+const say=(w,o)=>({t:'mc',q:`كيف نقول «${J[w]}» بالإنكليزية؟`,o:[w,...o],a:w,snd:w,why:`${E(nm(w))} = ${J[w]}`});
+const PAGE=[
+ pic('engineer',['farmer','waiter']),say('engineer',['nurse','farmer']),pic('farmer',['nurse','engineer']),say('farmer',['waiter','engineer']),pic('waiter',['farmer','driver']),
+ {t:'rest',h:'أحسنت!',p:'ثلاث كلمات. بقيت كلمتان.'},
+ pic('nurse',['farmer','engineer'],{q:'أين الممرّضة؟ اضغط على صورتها'}),pic('driver',['waiter','nurse']),
+ {t:'rest',h:'خمس كلمات!',p:'الآن اسمع فقط.'},
+ pic('waiter',['driver','nurse'],{q:'اسمع، ثم اضغط على الصورة',hear:1,tag:''}),
+ {t:'teach',h:'متى نقول an؟',rows:[['a','nurse'],['a','farmer'],['an','engineer']],p:'إذا بدأت الكلمة بصوت علّة (غالباً a, e, i, o, u) نقول an.'},
+ {t:'tiles',q:'رتّب الجملة: «هو مهندس»',a:['He','is','an','engineer'],x:['a'],snd:'he',why:`نقول ${E('an engineer')} لأن الكلمة تبدأ بصوت ${E('e')}.`},
+ {t:'mc',q:'أكمل الكلمة',tag:'كتاب النشاط',big:'wait<b>__</b>',o:['er','or','eer'],a:'er',snd:'waiter',why:`من ${E('wait')} نصنع ${E('waiter')}، مثل ${E('teach')} و${E('teacher')}.`},
+ {t:'tiles',q:'اكتب الكلمة مثل المثال',sent:'wait, waiter<br>farm, ........',a:[...'farmer'],x:['i','o'],snd:'farmer',spell:1,why:`نضيف ${E('er')} إلى ${E('farm')}.`},
+ {t:'say',q:'دع أحداً في البيت يسألك',tag:'الامتحان الشفوي',ask:"What's your dad's job?",start:"He's a ... / He's an ...",model:"He's an engineer."},
+ {t:'mc',q:'اختر الكلمة المناسبة',tag:'وزاري 2026',red:1,sent:'My father is a ........<br>He works in a big restaurant.',o:['waiter','farmer','bus driver'],a:'waiter',why:`من يعمل في المطعم؟ ${E('waiter')}.`},
+ {t:'mc',q:'أكمل مثل المثال',tag:'وزاري 2025',red:1,sent:'doctor, hospital<br>farmer, ........',o:['farm','office','restaurant'],a:'farm',why:`الطبيب في ${E('hospital')}، والفلّاح في ${E('farm')}.`},
+];
+const V='وزاري 2025، الدور الثاني';
+const br=(sent,o,a,why)=>({t:'mc',q:'اختر الكلمة الصحيحة من القوسين',tag:V,red:1,sent,o,a,why});
+const EXAM=[
+ {t:'solved',tag:V,h:'اختر الكلمة الصحيحة من القوسين',sent:'My uncle (is / are) a waiter.',steps:[`${E('My uncle')} شخص واحد.`,`مع الواحد نقول ${E('is')}.`],ans:'My uncle <b>is</b> a waiter.'},
+ br('My father is an engineer. (He, It) works in an oil refinery.',['He','It'],'He',`${E('My father')} رجل، فنقول ${E('He')}. أما ${E('It')} فللأشياء.`),
+ br('(This / These) are too small.',['This','These'],'These',`بعدها ${E('are')}، إذن أكثر من واحد: ${E('These')}.`),
+ br('Does your mother work (in / on) an office?',['in','on'],'in',`داخل المكان نقول ${E('in')}: ${E('in an office')}.`),
+ br("My dad likes cheese, (and / but) my mother doesn't.",['and','but'],'but',`هو يحبه وهي لا تحبه، فنقول ${E('but')} (لكن).`),
+ br('We enjoyed (herself / ourselves) at the park.',['herself','ourselves'],'ourselves',`مع ${E('We')} نقول ${E('ourselves')}، ومع ${E('She')} نقول ${E('herself')}.`),
+];
+/* 4. a lesson: one thing at a time; what was missed comes back before the end */
+function run(list,kind){enter(2);
+ const Q=list.slice(),miss=[];let i=0,far=0,slip=0;
+ const step=()=>{ if(i>=Q.length){ if(miss.length){Q.push({t:'rest',h:'بقي القليل',p:'نعيد ما أخطأت فيه مرة واحدة.'},...miss.splice(0).map(q=>({...q,back:1})))}else return end(kind) } show(Q[i]) };
+ const next=()=>{i++;step()};
+ const frame=(q,body,foot)=>{P.innerHTML=`<div class="top"><button type="button" class="x" aria-label="خروج">${ico.x}</button><div class="bar"><i style="width:${far=Math.max(far,Math.round(i/(Q.length+miss.length+(miss.length?1:0))*100))}%"></i></div></div><div class="stage">${q.back?'<span class="tag m">سؤال أخطأت فيه</span>':q.tag?`<span class="tag${q.red?' w':''}">${q.tag}</span>`:''}${body}</div><div class="foot">${foot}</div>`;$('.x').onclick=back;P.scrollTop=0};
+ const btn=(t,d)=>`<button type="button" class="go" id="go"${d?' disabled':''}>${t}</button>`;
+ const told=(q,ok,right)=>{ if(!ok){slip=1;if(!q.back&&miss.length<3)miss.push(q)}
+  $('.stage').classList.add('done');const f=$('.foot');f.className='foot '+(ok?'ok':'no');f.innerHTML=`<p role="status">${ok?'صحيح!':`الجواب: ${E(right)}`}</p><small>${q.why||''}</small>${btn('التالي')}`;if(q.snd||q.w)play(q.snd||q.w);$('#go').onclick=next;$('#go').focus({preventScroll:true});$('.right')?.scrollIntoView({block:'nearest'}) };
+ const show=q=>{ tell(q);
+  if(q.t==='rest'){P.innerHTML=`<div class="mid"><h1>${q.h==='أحسنت!'&&slip?'نكمل!':q.h}</h1><p>${q.p}</p></div><div class="foot">${btn('التالي')}</div>`;$('#go').onclick=next;return}
+  if(q.t==='teach'){frame(q,`<h2>${q.h}</h2><table>${q.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p class="say">${q.p.replace('a, e, i, o, u',`<span class="en" style="white-space:nowrap">a, e, i, o, u</span>`).replace('an.',E('an')+'.')}</p>`,btn('فهمت'));$('#go').onclick=next;return}
+  if(q.t==='solved'){frame({...q,red:1},`<h2>${q.h}</h2><p class="sent en">${q.sent}</p><ol style="padding-inline-start:1.4rem;font-size:1.15rem;margin-bottom:1.25rem">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="sent en big" style="font-size:1.5rem">${q.ans}</p>`,btn('دوري الآن'));$('#go').onclick=next;return}
+  if(q.t==='say'){frame(q,`<h2>${q.q}</h2><button type="button" class="ear" aria-label="اسمع السؤال">${ico.ear}</button><p class="en big" style="font-size:1.6rem;margin-top:0">${q.ask}</p><p class="en" style="text-align:center;color:var(--soft)">${q.start}</p><p class="say" style="text-align:center;margin-top:1rem">أجب بصوت عالٍ</p>`,btn('اسمع جواباً'));play('ask');$('.ear').onclick=()=>play('ask');
+   $('#go').onclick=()=>{play('ans');$('.foot').innerHTML=`<p style="text-align:center;margin-bottom:.8rem">${E(q.model)}</p><div class="two"><button type="button" class="plain" id="ag">أعيدها</button>${btn('قلتها')}</div>`;$('#ag').onclick=()=>show(q);$('#go').onclick=next};return}
+  if(q.t==='tiles'){let put=[];const all=mix([...q.a,...q.x].map((c,k)=>({c,k})));frame(q,`<h2>${q.q}</h2>${q.sent?`<p class="sent en">${q.sent}</p>`:''}<div class="slots"></div><div class="bank">${all.map(o=>`<button type="button" class="tile en" data-k="${o.k}">${o.c}</button>`).join('')}</div>`,btn('تأكّد',1));
+   const draw=()=>{$('.slots').innerHTML=put.map((o,n)=>`<button type="button" class="tile en" data-n="${n}">${o.c}</button>`).join('');$$('.bank .tile').forEach(b=>b.disabled=put.some(o=>o.k==b.dataset.k));$('#go').disabled=!put.length;$$('.slots .tile').forEach(b=>b.onclick=()=>{put.splice(+b.dataset.n,1);draw()})};
+   $$('.bank .tile').forEach(b=>b.onclick=()=>{put.push(all.find(o=>o.k==b.dataset.k));draw()});draw();
+   $('#go').onclick=()=>{const j=q.spell?'':' ',ok=put.map(o=>o.c).join(j)===q.a.join(j);$$('.slots .tile').forEach(b=>{b.classList.add(ok?'right':'wrong');b.onclick=null});$('.bank').style.visibility='hidden';told(q,ok,q.a.join(j)+(q.spell?'':'.'))};return}
+  /* pictures and choices */
+  const isP=q.t==='pic',right=isP?q.w:q.a,o=mix(q.o);let sel=null;
+  frame(q,`<h2>${q.q}</h2>${q.hear?`<button type="button" class="ear" aria-label="اسمع">${ico.ear}</button>`:isP?`<div class="new"><button type="button" class="ear s" aria-label="اسمع الكلمة">${ico.ear}</button><b class="en">${nm(q.w)}</b></div>`:''}${q.big?`<p class="big en">${q.big}</p>`:''}${q.sent?`<p class="sent en">${q.sent}</p>`:''}<div class="${isP?'pics':'opts'}">${o.map(w=>isP?`<button type="button" class="pic" data-v="${w}"><img src="p/${w}.webp" alt="" draggable="false"><span class="en nm">${nm(w)}</span></button>`:`<button type="button" class="opt en" data-v="${w}">${nm(w)}</button>`).join('')}</div>`,btn('تأكّد',1));
+  if(isP){play(q.w);$('.ear').onclick=()=>play(q.w)}
+  $$('[data-v]').forEach(b=>b.onclick=()=>{sel=b.dataset.v;$$('[data-v]').forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});$('#go').disabled=false});
+  $('#go').onclick=()=>{$$('[data-v]').forEach(b=>{b.onclick=null;b.classList.remove('on');if(b.dataset.v===right)b.classList.add('right');else if(b.dataset.v===sel)b.classList.add('wrong')});told(q,sel===right,nm(right))};
+ };
+ step();
+}
+const T={pic:['A picture question, asked in Arabic','No list of words to read first. The child sees and hears one word, then finds its picture.','Copied from Duolingo\'s first lesson. Real photographs, free to use, chosen to look like people from here.'],
+mc:['The same word, a second way','First point at it, then choose it, then build it, then write it. Each step is a little harder.','A wrong answer costs nothing. The right one shows at once, with the reason, and the question returns before the end.'],
+rest:['A breath','One line of praise, then a harder step.','Duolingo does this after about five questions.'],
+teach:['Now it teaches','A word can be guessed from a picture. A rule cannot, so the rule comes first: one small table, one line of Arabic.','استاذ TV teaches this way: small table, one solved, then your turn.'],
+tiles:['The child builds it','The wrong piece is always among the tiles, so it cannot be done without thinking.','Typed writing is planned for the second time a child opens the page.'],
+say:['The spoken exam','In Grades 5 and 6, 40 of the 100 school marks are spoken, and version 1 had nothing for them. Someone at home asks, the child answers aloud, and both hear a good answer.','No microphone, nothing recorded. The voice is a temporary computer voice.'],
+solved:['One solved, then yours','One whole question from the 2025 ministerial paper. The first sentence is solved in two short steps. The other five are the child\'s.','Copied from استاذ TV: one solved, then your turn.']};
+const tell=q=>{const x=q.back?['What was missed comes back','Once, before the lesson ends. If it is missed again the answer is shown and the child moves on: nobody gets stuck.','From Duolingo.']:q.tag&&q.tag.startsWith('وزاري')&&q.t==='mc'?['A real exam question','The year is on the question itself, so the child and the mother see why it matters.','From the ministerial papers of 2025 and 2026, second round.']:T[q.t];note(...x)};
+/* 5. the end */
+function end(kind){
+ const pg=kind==='page';if(pg)did=true;
+ const msg=pg?`اليوم تعلّمت خمس مهن من صفحة 8.<br>اسألوني الليلة: ${E("What's your dad's job?")}<br>إنكليزي المدرسة، مركز سكيلز<br><span class="en">skills-institute.vercel.app/school</span>`:'';
+ P.innerHTML=`<div class="mid"><svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="ختم"><path d="M110 6l22 19 29-6 11 27 29 8-2 30 20 22-16 25 6 29-28 11-8 29-30-2-22 20-25-16-29 6-11-28-29-8 2-30L7 120l16-25-6-29 28-11 8-29 30 2z" fill="${pg?"#fff":"#f6bb34"}" stroke="#f6bb34" stroke-width="6" stroke-linejoin="round"/>${pg?'<clipPath id="h"><path d="M110 0h110v220H110z"/></clipPath><path clip-path="url(#h)" d="M110 6l22 19 29-6 11 27 29 8-2 30 20 22-16 25 6 29-28 11-8 29-30-2-22 20z" fill="#f6bb34"/>':""}<circle cx="110" cy="112" r="68" fill="none" stroke="#35155d" stroke-width="5"/><text x="110" y="${pg?140:128}" text-anchor="middle" font-family="Andika,Verdana" font-weight="700" font-size="${pg?86:46}" fill="#35155d">${pg?8:kind==='exam'?'2025':'✓'}</text></svg>
+ <h1>${pg?'أنهيت نصف صفحة 8':kind==='exam'?'أنهيت سؤالاً وزارياً كاملاً':'النهاية'}</h1><p>${pg?'النصف الثاني: خمس مهن أخرى':kind==='exam'?'جمل السؤال نفسها من امتحان 2025.':'قرأت قصة كاملة بالإنكليزية.'}</p>${msg?`<div class="card">${msg}</div>`:''}</div><div class="foot">${pg?`<a class="plain wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("اليوم تعلّمت خمس مهن من صفحة 8.\nاسألوني الليلة: What's your dad's job?\nإنكليزي المدرسة، مركز سكيلز\nhttps://skills-institute.vercel.app/school/")}">أرسلها إلى أهلك</a>`:`<a class="plain wa" target="_blank" rel="noopener" href="https://wa.me/9647712084478?text=${encodeURIComponent('السلام عليكم، أريد أن أسأل عن الدورة الصيفية. الصف: السادس الابتدائي.')}">اسأل عن الدورة الصيفية</a>`}<button type="button" class="go" id="go">رجوع إلى الأبواب</button></div>`;
+ $('#go').onclick=back;
+ pg?note('Half a page, half a stamp','Page 8 has ten jobs, so it is two short lessons. The stamp fills when both are done. One card goes home on WhatsApp with the name and address of Skills.','استاذ TV speaks to the mother first. Nobody has proven that a free website brings a child back every day: this is what we test with real children.'):kind==='exam'?note('Proof the child can feel','This is one whole question from the 2025 ministerial paper, in its own words. The green button is for summer: it opens a WhatsApp chat with Skills, with the words already written.','The full version shows how often each question came back.'):note('The end of a story','A whole story in English, without a list of words to learn first.','This story is ours, written for Unit 5 of Grade 6. Version 1 never used it.');
+}
+/* 6. the story */
+const S=[{l:"When Grandpa Kadhim was a boy, his family didn't have a telephone.",a:'s1',g:'family = عائلة'},{l:'He wrote letters to his brother in Basra. A letter took a week!',a:'s2',g:'brother = أخ'},
+{q:'كم يوماً كانت الرسالة في الطريق؟',o:['1','7','30'],r:'7',w:`${E('a week')} = أسبوع`},
+{l:'In 1978, the family bought their first telephone. It was big, black and heavy.',a:'s3',g:'heavy = ثقيل'},{l:'Now Grandpa has a smartphone. It is smaller, lighter and faster.',a:'s4',g:'faster = أسرع'},
+{q:'أي كلمة تعني «أخفّ»؟',o:['smaller','lighter','faster'],r:'lighter',w:`${E('heavy')} ثقيل، ${E('lighter')} أخفّ`},
+{l:'What will phones do in 2050?',a:'s5',f:'y',g:'will = سوف'},{l:'I think there will be phones in our glasses.',a:'s6',f:'g',g:'glasses = نظّارات'},{l:'And I think robots will answer our calls!',a:'s7',f:'y',g:'answer = يردّ على'},{l:"Then I won't call. I will visit you! I want to hear your voice, not a robot's!",a:'s8',f:'g',g:'voice = صوت'},
+{q:'ماذا سيفعل الجد في سنة 2050؟',o:['call Yaseen','visit Yaseen'],r:'visit Yaseen',w:`${E('I will visit you!')} = سأزورك!`}];
+function story(){enter(2);
+ let i=-1;P.innerHTML=`<div class="top"><button type="button" class="x" aria-label="خروج">${ico.x}</button><div class="bar"><i style="width:0"></i></div></div><h2 class="en" style="padding:.25rem 1.25rem 0;margin:0;text-align:left">A letter took a week</h2><div class="story"></div><div class="foot"></div>`;$('.x').onclick=back;
+ note('Their stories, one line at a time','The child hears a line, reads it, taps. One hard word is explained under each line. A small question comes in the middle of the story, not after it.','The form is Duolingo Stories. The story is our own, about an Iraqi grandfather.');
+ const B=$('.story'),F=$('.foot');
+ const next=()=>{i++;if(i>=S.length)return end('story');$('.bar i').style.width=Math.round(i/S.length*100)+'%';const s=S[i];F.className='foot';
+  if(s.l){B.insertAdjacentHTML('beforeend',`<div class="ln${s.f?' t':''}"><button type="button" class="ear s ${s.f||''}" aria-label="اسمع">${ico.ear}</button><div class="tx">${s.f?`<b>${s.f==='g'?'Grandpa':'Yaseen'}</b>`:''}<p>${s.l}</p><small>${s.g.replace(/= (.*)/,'= <span lang="ar">$1</span>')}</small></div></div>`);const L=B.lastElementChild;play(s.a);L.querySelector('.ear').onclick=()=>play(s.a);B.scrollTo({top:1e6,behavior:'smooth'});F.innerHTML='<button type="button" class="go" id="go">التالي</button>';$('#go').onclick=next;return}
+  F.innerHTML=`<p style="margin-bottom:.6rem">${s.q}</p><div class="opts" style="gap:.5rem">${s.o.map(o=>`<button type="button" class="opt en" style="min-height:52px;padding:.3rem" data-v="${o}">${o}</button>`).join('')}</div>`;requestAnimationFrame(()=>B.scrollTo({top:1e6}));
+  $$('[data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===s.r;F.className='foot '+(ok?'ok':'no');F.innerHTML=`<p role="status">${ok?'صحيح!':`الجواب: ${E(s.r)}`}</p><small>${s.w}</small><button type="button" class="go" id="go">التالي</button>`;$('#go').onclick=next})};
+ next();
+}
+front();
+}
+</script>
 </body>
 </html>
