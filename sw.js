@@ -1,5 +1,5 @@
 /* Works without the internet: the page and the child's grade are kept, pictures and sounds as they are used. */
-const V = "se-2", SHELL = ["./", "v1.html", "f/baloo-arabic.woff2", "f/baloo-latin.woff2", "style.css", "app.js", "d/words.json", "logo.svg", "manifest.webmanifest", "icon-192.png", "f/plex-400-arabic.woff2", "f/plex-700-arabic.woff2", "f/plex-400-latin.woff2", "f/plex-700-latin.woff2", "f/andika-400-latin.woff2", "f/andika-700-latin.woff2", "f/ruqaa-700-arabic.woff2", "f/archivo-800-latin.woff2"];
+const V = "se-2", SHELL = ["./", "f/baloo-arabic.woff2", "f/baloo-latin.woff2", "f/andika-400-latin.woff2", "f/andika-700-latin.woff2", "e/g6.json", "manifest.webmanifest", "icon-192.png"];
 addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => skipWaiting())));
 addEventListener("activate", (e) => e.waitUntil((async () => {
   const k = await caches.keys(), old = k.includes("se-1");
@@ -13,7 +13,7 @@ addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url), base = new URL("./", location).pathname;
   if (r.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith(base)) return;
   const p = u.pathname.slice(base.length);
-  if (/^[isap]\//.test(p)) { // pictures and sounds never change under one name
+  if (/^([isap]|e\/a)\//.test(p)) { // pictures and sounds never change under one name
     e.respondWith(caches.match(u.href).then(async (hit) => {
       const res = hit || (await fetch(u.href)); if (!hit) e.waitUntil(put("se-media", u.href, res.clone()));
       const range = r.headers.get("range"); if (!range || !res.ok) return res; // iPhones ask for sound in pieces
