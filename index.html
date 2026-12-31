@@ -116,7 +116,6 @@ tr:last-child td{border:0}
 .ins{font-size:1rem;color:var(--soft);text-align:left;margin-bottom:.75rem}
 .lt{text-align:left;font-size:1.1rem;min-height:50px;padding:.4rem .9rem;line-height:1.35}
 .lt b{color:var(--grape);margin-right:.5rem}
-.used{opacity:.32;text-decoration:line-through;cursor:default}
 .boxw{direction:ltr;display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;border:2px solid var(--ink);border-radius:6px;padding:.8rem .6rem}
 .boxw .opt{width:auto;min-height:48px;padding:.3rem .9rem;font-size:1.15rem}
 .gap{color:var(--grape);border-bottom:3px solid var(--gold);padding:0 .4rem}
@@ -258,12 +257,12 @@ function run(list,kind,L){enter(L?3:2);
    $$('.bank .tile').forEach(b=>b.onclick=()=>{put.push(all.find(o=>o.k==b.dataset.k));draw()});draw();
    $('#go').onclick=()=>{const j=q.spell?'':' ',ok=put.map(o=>o.c).join(j)===q.a.join(j);$$('.slots .tile').forEach(b=>{b.classList.add(ok?'right':'wrong');b.onclick=null});$('.bank').style.visibility='hidden';told(q,ok,q.a.join(j)+(q.spell||/[.?]$/.test(q.a[q.a.length-1])?'':'.'))};return}
   if(q.t==='card'){frame(q,q.body,btn(q.b||'التالي'));$$('.tick').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));const m=$('.lnk');if(m)m.onclick=()=>{m.outerHTML=q.more()};$('#go').onclick=next;return}
-  if(q.t==='pick'){const so=L.txt.join(' ');let sel=q.o.length===1?0:null;frame(q,`<h2>${q.q}</h2>${so?`<p class="para">${so}</p>`:''}<div class="opts">${q.o.map((w,k)=>`<button type="button" class="opt en lt${sel===k?' on':''}" data-k="${k}">${w}</button>`).join('')}</div>`,btn('التالي',sel===null));
+  if(q.t==='pick'){const so=lines(L.txt);let sel=q.o.length===1?0:null;frame(q,`<h2>${q.q}</h2>${so?`<p class="para">${so}</p>`:''}<div class="opts">${q.o.map((w,k)=>`<button type="button" class="opt en lt${sel===k?' on':''}" data-k="${k}">${w}</button>`).join('')}</div>`,btn('التالي',sel===null));
    $('.stage').scrollTop=0;$$('[data-k]').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;$$('[data-k]').forEach(c=>c.classList.toggle('on',c===b));$('#go').disabled=false});
    $('#go').onclick=()=>{L.txt.push(q.o[sel]);if(q.last){S.txt[L.w]=L.txt;save();Q.push(...L.after(L.txt))}next()};return}
-  if(q.t==='match'||q.t==='box'){const m=q.t==='match',all=q.back||kind==='review',O=all?q.o3:q.o,gone=all?[]:Q.slice(0,i).filter(x=>x.t===q.t&&!x.back).map(x=>x.a);let sel=null;
+  if(q.t==='match'||q.t==='box'){const m=q.t==='match',all=q.back||kind==='review',O=all?q.o3:q.o;let sel=null;
    const line=w=>q.sent.replace('........',`<span class="gap">${w?(q.sent[0]==='.'?w[0].toUpperCase()+w.slice(1):w):'........'}</span>`);
-   frame(q,`<h2>${q.q}</h2><p class="sent en">${line()}</p><div class="${m?'opts':'boxw'}" style="${m?'gap:.5rem':''}">${O.map((w,k)=>`<button type="button" class="opt en${m?' lt':''}${gone.includes(w)?' used':''}" data-v="${w}"${gone.includes(w)?' disabled':''}>${m?`<b>${'abcdef'[k]}</b>`:''}${w}</button>`).join('')}</div>`,btn('تأكّد',1));
+   frame(q,`<h2>${q.q}</h2><p class="sent en">${line()}</p><div class="${m?'opts':'boxw'}" style="${m?'gap:.5rem':''}">${O.map((w,k)=>`<button type="button" class="opt en${m?' lt':''}" data-v="${w}">${m?`<b>${'abcdef'[k]}</b>`:''}${w}</button>`).join('')}</div>`,btn('تأكّد',1));
    $$('[data-v]').forEach(b=>b.onclick=()=>{sel=b.dataset.v;$$('[data-v]').forEach(c=>c.classList.toggle('on',c===b));if(!m)$('.sent').innerHTML=line(sel);$('#go').disabled=false});
    $('#go').onclick=()=>{$$('[data-v]').forEach(b=>{b.onclick=null;b.classList.remove('on');if(b.dataset.v===q.a)b.classList.add('right');else if(b.dataset.v===sel)b.classList.add('wrong')});if(!m)$('.sent').innerHTML=line(q.a);told(q,sel===q.a,q.a)};return}
   if(q.t==='punct'){const W=q.s.replace(/[.?]$/,'').split(' '),mark=q.s.slice(-1),up=W.map(()=>false);let e=null;const low=w=>w.toLowerCase(),cap=w=>w[0].toUpperCase()+w.slice(1);
@@ -298,10 +297,10 @@ function paper(pop){if(cur!==2||pop!==1)enter(2,pop===1);else cur=2;if(pop===1)c
  if(!D){P.innerHTML='<div class="mid"><p>لحظة...</p></div>';get().then(()=>paper(1),()=>{P.innerHTML='<div class="mid"><h1>لا يوجد إنترنت</h1><p>تأكّد من الاتصال، ثم حاول مرة أخرى.</p></div><div class="foot"><button type="button" class="go" id="go">حاول مرة أخرى</button></div>';$('#go').onclick=()=>paper(1)});return}
  const nx=nextL(),tick='<svg viewBox="0 0 46 44" fill="none" stroke="#b8261f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 25l10 12L41 6"/></svg>';
  const row=p=>{const l=mine(p.k),n=l.filter(isDone).length;return `<button type="button" class="row${p.k==='p0'?' oral':''}${nx.p===p.k?' nx':''}" data-p="${p.k}"><span class="no en">${p.no}</span><span class="nm">${p.name}<i aria-label="${n} من ${l.length}">${l.map((x,k)=>`<u class="${k<n?'d':''}"></u>`).join('')}</i></span><span class="mk">${p.marks}${n===l.length?tick:''}</span></button>`};
- P.innerHTML=`<div class="top"><button type="button" class="x" aria-label="رجوع">${ico.x}</button><b>ورقة امتحانك</b></div><div class="stage"><div class="sheet"><header><span>نصف السنة، الصف السادس</span><span>الدرجة</span></header>${D.parts.map(row).join('')}</div><p class="fine">التحريري 60 والشفوي 40. هذا شكل الورقة في عشر مدارس في السنة الماضية، وقد تختلف ورقة مدرستك قليلاً.</p></div><div class="foot"><button type="button" class="go" id="go">${!Object.keys(S.done).length?'ابدأ':nextL()!=='review'&&D.less.every(isDone)?'أعد درساً':'أكمل'}</button><p style="font-size:1rem;font-weight:500;text-align:center;color:var(--soft);margin-top:.5rem">${nameL(nx)}</p></div>`;
+ P.innerHTML=`<div class="top"><button type="button" class="x" aria-label="رجوع">${ico.x}</button><b>ورقة امتحانك</b></div><div class="stage"><div class="sheet"><header><span>نصف السنة، الصف السادس</span><span>الدرجة</span></header>${D.parts.map(row).join('')}</div><p class="fine">التحريري 60 والشفوي 40. قرأنا أوراق عشر مدارس من السنة الماضية: ست منها بهذا الشكل، والبقية قريبة منه.</p></div><div class="foot"><button type="button" class="go" id="go">${!Object.keys(S.done).length?'ابدأ':nextL()!=='review'&&D.less.every(isDone)?'أعد درساً':'أكمل'}</button><p style="font-size:1rem;font-weight:500;text-align:center;color:var(--soft);margin-top:.5rem">${nameL(nx)}</p></div>`;
  $('.x').onclick=back;$('#go').onclick=()=>lesson(nx);$$('[data-p]').forEach(b=>b.onclick=()=>{const l=mine(b.dataset.p);lesson(l.find(x=>!isDone(x))||l.slice().sort((a,c)=>S.done[a.id]-S.done[c.id])[0])});
  if(!paper.seen){paper.seen=1;count('open')}
- note('The exam paper is the menu','Nine lines, exactly as on the real paper, with its marks. A question gets a red tick when its lessons are done. The gold button always knows what comes next: the first nine lessons touch every question once.','Shape and marks: ten school papers of January 2026, all the same. Lines marked وزاري are from eight national papers, 2024 to 2026.');
+ note('The exam paper is the menu','The eight written questions and the oral, with their marks, in the order most schools use. A question gets a red tick when its lessons are done. The gold button always knows what comes next: the first nine lessons touch every question once.','Shape and marks: ten school papers of January 2026. Six have exactly this shape; the other four share the marks out differently, and one of them has no word box. Lines marked وزاري are from eight national papers, 2024 to 2026.');
 }
 function lesson(l){
  if(l==='review'){const L={id:'review',p:'',name:'أسئلة أخطأت فيها'};return run(mix(misses()).slice(0,8).map(q=>dress(q)),'review',L)}
@@ -318,10 +317,12 @@ function lesson(l){
 }
 /* a question from the data, with its instruction and, for the passages, a way back to the text */
 const dress=(q,pt,sum)=>{const p=pt||D.parts.find(x=>x.k===D.less.find(l=>l.q.includes(q)).p);return {...q,q:q.q||p.ar,...(sum?{more:sum}:{})}};
+/* an email keeps its lines: subject, greeting, news, ending */
+const lines=t=>t.join(/^Subject/.test(t[0])?'<br>':' ');
 /* the child's own composition comes back as sentences to build, then goes on paper */
 function recall(t,w){const c=t.join(' ').replace(/<br>/g,' ').replace(/When I grow up, (I want to be an? \w+) because/,'$1. Because').split(/(?<=[.?!])\s+/).filter(x=>!/\.{4}|^Subject|^Hi |^Because|^Best/.test(x)&&x.split(' ').length>3&&x.split(' ').length<=10);
  return [{t:'rest',h:'هذا موضوعك!',p:'الآن رتّب ثلاث جمل منه.'},...mix(c).slice(0,3).map((x,k)=>({t:'tiles',q:'رتّب الجملة من موضوعك',tg:[],a:x.split(' '),x:[],why:'هكذا كتبتها في موضوعك.'})),
- {t:'card',tg:[],body:`<h2>اكتبه الآن في دفترك من دون أن تنظر</h2>${w.check.map(x=>`<button type="button" class="tick" aria-pressed="false"><span>${x}</span></button>`).join('')}<button type="button" class="lnk">أرني موضوعي</button>`,more:()=>`<p class="para" style="margin-top:1rem">${t.join(' ')}</p>`,b:'كتبته'}]}
+ {t:'card',tg:[],body:`<h2>اكتبه الآن في دفترك من دون أن تنظر</h2>${w.check.map(x=>`<button type="button" class="tick" aria-pressed="false"><span>${x}</span></button>`).join('')}<button type="button" class="lnk">أرني موضوعي</button>`,more:()=>`<p class="para" style="margin-top:1rem">${lines(t)}</p>`,b:'كتبته'}]}
 function done(L,pc,ok,n){
  if(L.id!=='review'){S.done[L.id]=pc;save();count('paper',+L.p[1],pc)}else count('fix');
  const l=L.p?mine(L.p):[],left=l.filter(x=>!isDone(x)).length,nx=nextL(),pt=L.p&&D.parts.find(p=>p.k===L.p),full=pt&&!left;
